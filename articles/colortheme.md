@@ -140,7 +140,7 @@ colortheme("azurerose", reverse = TRUE, type = "q")
 #> 
 #> Options:
 #>   kernel.size      : 9L
-#>   palette.formatter: "recycle"
+#>   palette.formatter: "interpolate"
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
@@ -148,7 +148,7 @@ colortheme("azurerose", reverse = TRUE, type = "q")
 #>   reverse.method   : NA
 #> 
 #> Kernel Arguments:
-#>   mode : "palette"
+#>   mode : "ramp"
 #>   alpha: NA
 ```
 
@@ -166,7 +166,7 @@ colortheme("azurerose_r@qualitative")
 #> 
 #> Options:
 #>   kernel.size      : 9L
-#>   palette.formatter: "recycle"
+#>   palette.formatter: "interpolate"
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
@@ -174,7 +174,7 @@ colortheme("azurerose_r@qualitative")
 #>   reverse.method   : NA
 #> 
 #> Kernel Arguments:
-#>   mode : "palette"
+#>   mode : "ramp"
 #>   alpha: NA
 ```
 
@@ -197,7 +197,7 @@ colortheme("viridis", type = "q", kernel.size = 7, begin = 0, end = 1)
 #> Options:
 #>   kernel.size      : 7
 #>   reverse.method   : "kernel.args$direction <- - kernel.args$direction"
-#>   palette.formatter: "recycle"
+#>   palette.formatter: "interpolate"
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
@@ -226,7 +226,7 @@ colortheme("viridis@qual?kernel.size=7;begin=0;end=1")
 #> Options:
 #>   kernel.size      : 7
 #>   reverse.method   : "kernel.args$direction <- - kernel.args$direction"
-#>   palette.formatter: "recycle"
+#>   palette.formatter: "interpolate"
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
@@ -472,7 +472,7 @@ colortheme("custom/mytheme@q")
 #> 
 #> Options:
 #>   kernel.size      : 4L
-#>   palette.formatter: "recycle"
+#>   palette.formatter: "interpolate"
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
@@ -480,7 +480,7 @@ colortheme("custom/mytheme@q")
 #>   reverse.method   : NA
 #> 
 #> Kernel Arguments:
-#>   mode : "palette"
+#>   mode : "ramp"
 #>   alpha: NA
 ```
 

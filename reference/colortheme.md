@@ -228,5 +228,5 @@ ct$palette(5L)
 # Modify an existing theme
 ct2 <- colortheme(ct, type = "qualitative", reverse = TRUE)
 ct2$palette(5L)
-#> [1] "#ffa600" "#ef5675" "#7a5195" "#003f5c" "#ffa600"
+#> [1] "#FFA600" "#F46C63" "#B85585" "#624E86" "#003F5C"
 ```
