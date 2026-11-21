@@ -487,23 +487,8 @@ modify_theme <- function(
     theme$name <- name
   if (!is.null(source))
     theme$source <- source
-  if (!is.null(type)) {
-    old_type <- theme$type
-    new_type <- match.arg(type, c("sequential", "diverging", "qualitative"))
-    theme$type <- new_type
-    if (new_type != old_type) {
-      if (theme$kernel.class == "color") {
-        default_old_mode <- switch(old_type, qualitative = "palette", "ramp")
-        if (identical(theme$kernel.args$mode, default_old_mode)) {
-          theme$kernel.args$mode <- switch(new_type, qualitative = "palette", "ramp")
-        }
-      }
-      default_old_fmt <- switch(old_type, qualitative = "recycle", "interpolate")
-      if (identical(theme$options$palette.formatter, default_old_fmt)) {
-        theme$options$palette.formatter <- switch(new_type, qualitative = "recycle", "interpolate")
-      }
-    }
-  }
+  if (!is.null(type))
+    theme$type <- match.arg(type, c("sequential", "diverging", "qualitative"))
   if (!is.null(kernel.args) && length(kernel.args) > 0L) {
     for (item in names(kernel.args)) {
       theme$kernel.args[[item]] <- kernel.args[[item]]
