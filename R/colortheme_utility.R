@@ -1,3 +1,5 @@
+# R/colortheme_utility.R
+
 #' Map Values to Colors using Color Themes
 #'
 #' @description

@@ -1,3 +1,5 @@
+# R/colortheme_scale.R
+
 #' Color Theme Scales for ggplot2 Graphics
 #'
 #' @description

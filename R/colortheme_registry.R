@@ -1,3 +1,5 @@
+# R/colortheme_registry.R
+
 #' List, Register, and Configure Color Themes
 #'
 #' @description

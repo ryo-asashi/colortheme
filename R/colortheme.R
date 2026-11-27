@@ -1,3 +1,5 @@
+# R/colortheme.R
+
 #' Color Themes for Graphics
 #'
 #' @description
