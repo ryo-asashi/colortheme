@@ -202,11 +202,11 @@ print(ct)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #> 
 #> Kernel Arguments:
 #>   palette: "Mako"
-#>   alpha  : NULL
 #>   rev    : FALSE
 #> 
 

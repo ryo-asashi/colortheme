@@ -9,7 +9,8 @@
 - [`colorthemes()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
   [`register_colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
   [`colortheme_options()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
-  : List, Register, and Configure Color Themes
+  [`import_colorthemes()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
+  : List, Register, Import, and Configure Color Themes
 - [`as_palette()`](https://ryo-asashi.github.io/colortheme/reference/as_palette.md)
   [`as_ramp()`](https://ryo-asashi.github.io/colortheme/reference/as_palette.md)
   : Extract Palette or Ramp Function

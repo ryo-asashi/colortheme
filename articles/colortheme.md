@@ -40,12 +40,9 @@ print(azurerose)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-2-1.png)
@@ -84,11 +81,11 @@ print(viridis)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #> 
 #> Kernel Arguments:
 #>   option   : "viridis"
-#>   alpha    : 1
 #>   begin    : 0.2
 #>   end      : 0.8
 #>   direction: 1
@@ -144,12 +141,9 @@ colortheme("azurerose", reverse = TRUE, type = "q")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-6-1.png)
@@ -170,12 +164,9 @@ colortheme("azurerose_r@qualitative")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-7-1.png)
@@ -201,11 +192,11 @@ colortheme("viridis", type = "q", kernel.size = 7, begin = 0, end = 1)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #> 
 #> Kernel Arguments:
 #>   option   : "viridis"
-#>   alpha    : 1
 #>   begin    : 0
 #>   end      : 1
 #>   direction: 1
@@ -230,11 +221,11 @@ colortheme("viridis@qual?kernel.size=7;begin=0;end=1")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #> 
 #> Kernel Arguments:
 #>   option   : "viridis"
-#>   alpha    : 1
 #>   begin    : 0
 #>   end      : 1
 #>   direction: 1
@@ -263,12 +254,9 @@ colortheme("azurerose?ramp.steps=5")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : 5
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-10-1.png)
@@ -291,12 +279,9 @@ colortheme("azurerose?ramp.steps=seq.int(.4, .6, by=.02)")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : c(0.4, 0.42, 0.44, 0.46, 0.48, 0.5, 0.52, 0.54, 0.56, 0.58, 0.6)
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-10-2.png)
@@ -326,12 +311,12 @@ colortheme("Paired", source = "grDevices")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : 12
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
 #> 
 #> Kernel Arguments:
 #>   palette: "Paired"
-#>   alpha  : NULL
 #>   recycle: FALSE
 ```
 
@@ -354,12 +339,9 @@ colortheme("RColorBrewer/Paired")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : 12
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "palette"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-12-1.png)
@@ -391,12 +373,9 @@ print(mytheme)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-13-1.png)
@@ -435,6 +414,7 @@ print(rainbow)
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
 ```
@@ -476,12 +456,9 @@ colortheme("custom/mytheme@q")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : NA
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: NA
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-17-1.png)
@@ -502,12 +479,9 @@ colortheme("mytheme_r@div?alpha=.5")
 #>   palette.reverse  : FALSE
 #>   ramp.rescaler    : c(0, 1)
 #>   ramp.steps       : Inf
+#>   alpha            : 0.5
 #>   na.color         : NA
 #>   reverse.method   : NA
-#> 
-#> Kernel Arguments:
-#>   mode : "ramp"
-#>   alpha: 0.5
 ```
 
 ![](colortheme_files/figure-html/unnamed-chunk-17-2.png)
@@ -626,12 +600,12 @@ full functionality, please ensure you have already installed the
 
 ### Sequential Color Themes
 
-![](colortheme_files/figure-html/sequential_gallery-1.png)![](colortheme_files/figure-html/sequential_gallery-2.png)![](colortheme_files/figure-html/sequential_gallery-3.png)![](colortheme_files/figure-html/sequential_gallery-4.png)![](colortheme_files/figure-html/sequential_gallery-5.png)![](colortheme_files/figure-html/sequential_gallery-6.png)![](colortheme_files/figure-html/sequential_gallery-7.png)![](colortheme_files/figure-html/sequential_gallery-8.png)![](colortheme_files/figure-html/sequential_gallery-9.png)![](colortheme_files/figure-html/sequential_gallery-10.png)![](colortheme_files/figure-html/sequential_gallery-11.png)![](colortheme_files/figure-html/sequential_gallery-12.png)![](colortheme_files/figure-html/sequential_gallery-13.png)![](colortheme_files/figure-html/sequential_gallery-14.png)![](colortheme_files/figure-html/sequential_gallery-15.png)![](colortheme_files/figure-html/sequential_gallery-16.png)![](colortheme_files/figure-html/sequential_gallery-17.png)![](colortheme_files/figure-html/sequential_gallery-18.png)![](colortheme_files/figure-html/sequential_gallery-19.png)![](colortheme_files/figure-html/sequential_gallery-20.png)![](colortheme_files/figure-html/sequential_gallery-21.png)![](colortheme_files/figure-html/sequential_gallery-22.png)![](colortheme_files/figure-html/sequential_gallery-23.png)![](colortheme_files/figure-html/sequential_gallery-24.png)![](colortheme_files/figure-html/sequential_gallery-25.png)![](colortheme_files/figure-html/sequential_gallery-26.png)![](colortheme_files/figure-html/sequential_gallery-27.png)![](colortheme_files/figure-html/sequential_gallery-28.png)![](colortheme_files/figure-html/sequential_gallery-29.png)![](colortheme_files/figure-html/sequential_gallery-30.png)![](colortheme_files/figure-html/sequential_gallery-31.png)![](colortheme_files/figure-html/sequential_gallery-32.png)![](colortheme_files/figure-html/sequential_gallery-33.png)
+![](colortheme_files/figure-html/sequential_gallery-1.png)![](colortheme_files/figure-html/sequential_gallery-2.png)![](colortheme_files/figure-html/sequential_gallery-3.png)![](colortheme_files/figure-html/sequential_gallery-4.png)![](colortheme_files/figure-html/sequential_gallery-5.png)![](colortheme_files/figure-html/sequential_gallery-6.png)![](colortheme_files/figure-html/sequential_gallery-7.png)![](colortheme_files/figure-html/sequential_gallery-8.png)![](colortheme_files/figure-html/sequential_gallery-9.png)![](colortheme_files/figure-html/sequential_gallery-10.png)![](colortheme_files/figure-html/sequential_gallery-11.png)![](colortheme_files/figure-html/sequential_gallery-12.png)![](colortheme_files/figure-html/sequential_gallery-13.png)![](colortheme_files/figure-html/sequential_gallery-14.png)![](colortheme_files/figure-html/sequential_gallery-15.png)![](colortheme_files/figure-html/sequential_gallery-16.png)![](colortheme_files/figure-html/sequential_gallery-17.png)![](colortheme_files/figure-html/sequential_gallery-18.png)![](colortheme_files/figure-html/sequential_gallery-19.png)![](colortheme_files/figure-html/sequential_gallery-20.png)![](colortheme_files/figure-html/sequential_gallery-21.png)![](colortheme_files/figure-html/sequential_gallery-22.png)![](colortheme_files/figure-html/sequential_gallery-23.png)![](colortheme_files/figure-html/sequential_gallery-24.png)![](colortheme_files/figure-html/sequential_gallery-25.png)![](colortheme_files/figure-html/sequential_gallery-26.png)![](colortheme_files/figure-html/sequential_gallery-27.png)![](colortheme_files/figure-html/sequential_gallery-28.png)![](colortheme_files/figure-html/sequential_gallery-29.png)![](colortheme_files/figure-html/sequential_gallery-30.png)![](colortheme_files/figure-html/sequential_gallery-31.png)![](colortheme_files/figure-html/sequential_gallery-32.png)![](colortheme_files/figure-html/sequential_gallery-33.png)![](colortheme_files/figure-html/sequential_gallery-34.png)![](colortheme_files/figure-html/sequential_gallery-35.png)![](colortheme_files/figure-html/sequential_gallery-36.png)![](colortheme_files/figure-html/sequential_gallery-37.png)![](colortheme_files/figure-html/sequential_gallery-38.png)![](colortheme_files/figure-html/sequential_gallery-39.png)![](colortheme_files/figure-html/sequential_gallery-40.png)![](colortheme_files/figure-html/sequential_gallery-41.png)![](colortheme_files/figure-html/sequential_gallery-42.png)![](colortheme_files/figure-html/sequential_gallery-43.png)![](colortheme_files/figure-html/sequential_gallery-44.png)
 
 ### Diverging Color Themes
 
-![](colortheme_files/figure-html/diverging_gallery-1.png)![](colortheme_files/figure-html/diverging_gallery-2.png)![](colortheme_files/figure-html/diverging_gallery-3.png)![](colortheme_files/figure-html/diverging_gallery-4.png)![](colortheme_files/figure-html/diverging_gallery-5.png)![](colortheme_files/figure-html/diverging_gallery-6.png)![](colortheme_files/figure-html/diverging_gallery-7.png)![](colortheme_files/figure-html/diverging_gallery-8.png)![](colortheme_files/figure-html/diverging_gallery-9.png)![](colortheme_files/figure-html/diverging_gallery-10.png)![](colortheme_files/figure-html/diverging_gallery-11.png)![](colortheme_files/figure-html/diverging_gallery-12.png)![](colortheme_files/figure-html/diverging_gallery-13.png)![](colortheme_files/figure-html/diverging_gallery-14.png)![](colortheme_files/figure-html/diverging_gallery-15.png)![](colortheme_files/figure-html/diverging_gallery-16.png)![](colortheme_files/figure-html/diverging_gallery-17.png)
+![](colortheme_files/figure-html/diverging_gallery-1.png)![](colortheme_files/figure-html/diverging_gallery-2.png)![](colortheme_files/figure-html/diverging_gallery-3.png)![](colortheme_files/figure-html/diverging_gallery-4.png)![](colortheme_files/figure-html/diverging_gallery-5.png)![](colortheme_files/figure-html/diverging_gallery-6.png)![](colortheme_files/figure-html/diverging_gallery-7.png)![](colortheme_files/figure-html/diverging_gallery-8.png)![](colortheme_files/figure-html/diverging_gallery-9.png)![](colortheme_files/figure-html/diverging_gallery-10.png)![](colortheme_files/figure-html/diverging_gallery-11.png)![](colortheme_files/figure-html/diverging_gallery-12.png)![](colortheme_files/figure-html/diverging_gallery-13.png)![](colortheme_files/figure-html/diverging_gallery-14.png)![](colortheme_files/figure-html/diverging_gallery-15.png)![](colortheme_files/figure-html/diverging_gallery-16.png)![](colortheme_files/figure-html/diverging_gallery-17.png)![](colortheme_files/figure-html/diverging_gallery-18.png)![](colortheme_files/figure-html/diverging_gallery-19.png)![](colortheme_files/figure-html/diverging_gallery-20.png)![](colortheme_files/figure-html/diverging_gallery-21.png)![](colortheme_files/figure-html/diverging_gallery-22.png)
 
 ### Qualitative Color Themes
 
-![](colortheme_files/figure-html/qualitative_gallery-1.png)![](colortheme_files/figure-html/qualitative_gallery-2.png)![](colortheme_files/figure-html/qualitative_gallery-3.png)![](colortheme_files/figure-html/qualitative_gallery-4.png)![](colortheme_files/figure-html/qualitative_gallery-5.png)![](colortheme_files/figure-html/qualitative_gallery-6.png)![](colortheme_files/figure-html/qualitative_gallery-7.png)![](colortheme_files/figure-html/qualitative_gallery-8.png)![](colortheme_files/figure-html/qualitative_gallery-9.png)![](colortheme_files/figure-html/qualitative_gallery-10.png)![](colortheme_files/figure-html/qualitative_gallery-11.png)![](colortheme_files/figure-html/qualitative_gallery-12.png)
+![](colortheme_files/figure-html/qualitative_gallery-1.png)![](colortheme_files/figure-html/qualitative_gallery-2.png)![](colortheme_files/figure-html/qualitative_gallery-3.png)![](colortheme_files/figure-html/qualitative_gallery-4.png)![](colortheme_files/figure-html/qualitative_gallery-5.png)![](colortheme_files/figure-html/qualitative_gallery-6.png)![](colortheme_files/figure-html/qualitative_gallery-7.png)![](colortheme_files/figure-html/qualitative_gallery-8.png)![](colortheme_files/figure-html/qualitative_gallery-9.png)![](colortheme_files/figure-html/qualitative_gallery-10.png)![](colortheme_files/figure-html/qualitative_gallery-11.png)![](colortheme_files/figure-html/qualitative_gallery-12.png)![](colortheme_files/figure-html/qualitative_gallery-13.png)![](colortheme_files/figure-html/qualitative_gallery-14.png)![](colortheme_files/figure-html/qualitative_gallery-15.png)![](colortheme_files/figure-html/qualitative_gallery-16.png)![](colortheme_files/figure-html/qualitative_gallery-17.png)![](colortheme_files/figure-html/qualitative_gallery-18.png)![](colortheme_files/figure-html/qualitative_gallery-19.png)![](colortheme_files/figure-html/qualitative_gallery-20.png)

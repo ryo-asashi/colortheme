@@ -1,9 +1,10 @@
-# List, Register, and Configure Color Themes
+# List, Register, Import, and Configure Color Themes
 
 `colorthemes()` returns a data frame listing available color themes in
-the registry. `register_colortheme()` registers a custom color theme
-into the registry. `colortheme_options()` sets or retrieves global
-package options.
+the registry. `register_colortheme()` registers a single custom color
+theme into the registry. `import_colorthemes()` imports pre-defined
+themes from colortheme and optional external packages.
+`colortheme_options()` sets or retrieves global package options.
 
 ## Usage
 
@@ -17,10 +18,13 @@ register_colortheme(
   name = "newtheme",
   source = "custom",
   type = NULL,
-  env = NULL
+  env = NULL,
+  overwrite = TRUE
 )
 
 colortheme_options(...)
+
+import_colorthemes(source = NULL, env = NULL, overwrite = TRUE, quiet = TRUE)
 ```
 
 ## Arguments
@@ -33,9 +37,9 @@ colortheme_options(...)
 
 - source:
 
-  for `colorthemes()`, a character vector of sources to match
-  (case-insensitive prefix matching). For `register_colortheme()`, a
-  single string for the source name.
+  for `colorthemes()` and `import_colorthemes()`, a character vector of
+  sources to match (case-insensitive prefix matching). For
+  `register_colortheme()`, a single string for the source name.
 
 - type:
 
@@ -61,11 +65,22 @@ colortheme_options(...)
 
   a list of option values controlling the color theme's behavior.
 
+- overwrite:
+
+  for `register_colortheme()` and `import_colorthemes()`, logical. If
+  `FALSE`, existing themes with the same `name` and `source` in `env`
+  are not overwritten.
+
 - ...:
 
   for `colortheme_options()`, options to be defined in `name = value`
   form, a single named list of options, or character strings specifying
   option names to retrieve.
+
+- quiet:
+
+  logical. If `FALSE`, informs the user if an optional package is not
+  installed or fails to import.
 
 ## Value
 
@@ -73,7 +88,12 @@ colortheme_options(...)
   `"type"`.
 
 - `register_colortheme()`: Invisibly returns the metadata of the
-  previous theme that was overwritten (or `NULL` if none existed).
+  previous theme that was overwritten (or `NULL` if none existed;
+  returns the existing metadata if `overwrite = FALSE` and the theme
+  already exists).
+
+- `import_colorthemes()`: Invisibly returns a character vector of source
+  names that were imported.
 
 - `colortheme_options()`: A named list of current option values (when
   called with no arguments or character strings), or invisibly a named
@@ -93,6 +113,10 @@ loading: pass a character vector or list of length 2 where the first
 element is an R expression returning a kernel (e.g., `"rainbow"`) and
 the second is the namespace (e.g., `"grDevices"`).
 
+`import_colorthemes()` batch-imports themes from supported sources
+(`"colortheme"`, `"grDevices"`, `"viridisLite"`, `"RColorBrewer"`,
+`"khroma"`, `"scico"`, and `"MetBrewer"`) into `env`.
+
 `colortheme_options()` provides a scoped interface to R's global
 [`options()`](https://rdrr.io/r/base/options.html), automatically
 prefixing option names with `colortheme.`. Supported options are
@@ -108,22 +132,24 @@ objects), and `"registry"` (the active registry environment).
 ``` r
 # List all available themes
 head(colorthemes())
-#>            name    source      type
-#> 1      ArmyRose grDevices diverging
-#> 2        Berlin grDevices diverging
-#> 3      Blue-Red grDevices diverging
-#> 4    Blue-Red 2 grDevices diverging
-#> 5    Blue-Red 3 grDevices diverging
-#> 6 Blue-Yellow 2 grDevices diverging
+#>         name    source      type
+#> 1   ArmyRose grDevices diverging
+#> 2 Benedictus MetBrewer diverging
+#> 3     Berlin grDevices diverging
+#> 4   Blue-Red grDevices diverging
+#> 5 Blue-Red 2 grDevices diverging
+#> 6 Blue-Red 3 grDevices diverging
 
 # Case-insensitive prefix matching
 colorthemes(name = "ma")
 #>      name      source       type
 #> 1 managua      khroma  diverging
-#> 2 Magenta   grDevices sequential
-#> 3    Mako   grDevices sequential
-#> 4   magma viridisLite sequential
-#> 5    mako viridisLite sequential
+#> 2 managua       scico  diverging
+#> 3 Magenta   grDevices sequential
+#> 4    Mako   grDevices sequential
+#> 5   Manet   MetBrewer sequential
+#> 6   magma viridisLite sequential
+#> 7    mako viridisLite sequential
 
 # Register a custom theme and remove it afterward
 register_colortheme(
@@ -144,7 +170,7 @@ colortheme_options()
 #> [1] "hcl"
 #> 
 #> $registry
-#> <environment: 0x59b68d1e1be8>
+#> <environment: 0x5b5b3e9bd6e0>
 #> 
 #> $sequential
 #> [1] "bluescale"

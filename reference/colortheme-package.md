@@ -1,4 +1,4 @@
-# colortheme: A Unified Framework and Interface for Color Palettes and Ramps
+# colortheme: Unified Framework and Interface for Color Palettes and Ramps
 
 The 'colortheme' package provides a unified, environment-based object
 framework for managing, retrieving, and customizing color palettes and
