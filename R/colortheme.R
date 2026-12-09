@@ -82,11 +82,10 @@ colortheme.colortheme <- function(
     type = NULL, reverse = FALSE, ...
 ) {
   if (nargs() == 1L) return(object)
-  theme <- modify_theme(
+  modify_theme(
     theme = object, kernel.args = kernel.args, options = options,
     name = name, source = source, type = type, reverse = reverse, ...
   )
-  theme
 }
 
 
@@ -125,8 +124,7 @@ colortheme.character <- function(
   for (item in names(parsed$args)) {
     mod_args[[item]] <- parsed$args[[item]]
   }
-  theme <- do.call(modify_theme, mod_args)
-  theme
+  do.call(modify_theme, mod_args)
 }
 
 
@@ -150,7 +148,6 @@ colortheme.default <- function(
     call. = FALSE
   )
 }
-
 
 
 # global helpers
@@ -283,6 +280,15 @@ colors_to_ramp <- function(colors) {
   structure(ramp, class = c("function", "ramp"))
 }
 
+apply_alpha <- function(colors, alpha) {
+  if (is.null(alpha) || is.na(alpha) || length(colors) == 0L) return(colors)
+  ok <- !is.na(colors)
+  if (any(ok)) {
+    colors[ok] <- grDevices::adjustcolor(colors[ok], alpha.f = alpha)
+  }
+  colors
+}
+
 
 # theme registry lookup & parser
 
@@ -344,11 +350,7 @@ make_theme <- function(
     stop("'source' must be a character string or NULL", call. = FALSE)
   type <- match.arg(type, c("sequential", "diverging", "qualitative"))
   kernel.class <- get_kernel_class(kernel, args = kernel.args)
-  if (kernel.class == "color") {
-    kernel.args$mode <- kernel.args$mode %||%
-      switch(type, qualitative = "palette", "ramp")
-    kernel.args$alpha <- kernel.args$alpha %||% NA
-  }
+  if (kernel.class %in% c("color", "null")) kernel.args <- list()
   options$kernel.size <- options$kernel.size %||%
     get_kernel_size(kernel, args = kernel.args, kernel.class = kernel.class)
   options$palette.formatter <- options$palette.formatter %||%
@@ -357,6 +359,7 @@ make_theme <- function(
   options$ramp.rescaler <- options$ramp.rescaler %||% c(0, 1)
   options$ramp.steps <- options$ramp.steps %||%
     switch(type, qualitative = min(options$kernel.size, Inf), Inf)
+  options$alpha <- options$alpha %||% NA
   options$na.color <- options$na.color %||% NA
   options$reverse.method <- options$reverse.method %||% NA
 
@@ -385,14 +388,11 @@ make_theme <- function(
     } else if (kernel.class == "ramp") {
       ret <- do.call(kernel, c(list(x = seq.int(0, 1, length.out = n)), kernel.args))
     } else if (kernel.class == "color") {
-      cols <- kernel
-      if (!is.null(kernel.args$alpha) && !is.na(kernel.args$alpha))
-        cols <- grDevices::adjustcolor(cols, alpha.f = kernel.args$alpha)
-      if (identical(kernel.args$mode, "palette")) {
-        ret <- cols[seq_len(nks)]
-      } else {
+      if (identical(options$palette.formatter, "interpolate")) {
         mks <- min(256L, options$kernel.size)
-        ret <- colors_to_ramp(cols[seq_len(mks)])(x = seq.int(0, 1, length.out = n))
+        ret <- colors_to_ramp(kernel[seq_len(mks)])(x = seq.int(0, 1, length.out = n))
+      } else {
+        ret <- kernel[seq_len(nks)]
       }
     } else {
       ret <- rep_len(NA_character_, length.out = n)
@@ -410,6 +410,7 @@ make_theme <- function(
         stop("'n' must be equal to or smaller than the 'kernel.size' option", call. = FALSE)
       }
     }
+    ret <- apply_alpha(ret, options$alpha)
     ret[is.na(ret)] <- options$na.color
     unname(ret)
   }
@@ -454,13 +455,11 @@ make_theme <- function(
     } else if (kernel.class == "ramp") {
       ret[!ng] <- do.call(kernel, c(list(x = x_ok), kernel.args))
     } else if (kernel.class == "color") {
-      cols <- kernel
-      if (!is.null(kernel.args$alpha) && !is.na(kernel.args$alpha))
-        cols <- grDevices::adjustcolor(cols, alpha.f = kernel.args$alpha)
-      ret[!ng] <- colors_to_ramp(cols[seq_len(mks)])(x_ok)
+      ret[!ng] <- colors_to_ramp(kernel[seq_len(mks)])(x_ok)
     } else {
       ret[!ng] <- NA_character_
     }
+    ret <- apply_alpha(ret, options$alpha)
     ret[is.na(ret)] <- options$na.color
     ret
   }
@@ -506,8 +505,10 @@ modify_theme <- function(
     for (item in names(dots)) {
       if (item %in% names(theme$options)) {
         theme$options[[item]] <- dots[[item]]
-      } else {
+      } else if (theme$kernel.class %in% c("palette", "ramp")) {
         theme$kernel.args[[item]] <- dots[[item]]
+      } else {
+        message(sprintf("argument '%s' is ignored for kernel class '%s'", item, theme$kernel.class))
       }
     }
   }
@@ -522,7 +523,7 @@ modify_theme <- function(
       theme$options$ramp.rescaler <- rev(theme$options$ramp.rescaler)
     }
   }
-  if (length(kernel.args) > 0L || length(dots) > 0L) {
+  if (theme$kernel.class %in% c("palette", "ramp") && (length(kernel.args) > 0L || length(dots) > 0L)) {
     theme$kernel.class <- get_kernel_class(theme$kernel, args = theme$kernel.args)
   }
   theme
@@ -605,4 +606,3 @@ print.colortheme <- function(x, display = TRUE, ...) {
   if (display) plot.colortheme(x, text = text)
   invisible(x)
 }
-

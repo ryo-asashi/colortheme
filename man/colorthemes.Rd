@@ -4,7 +4,8 @@
 \alias{colorthemes}
 \alias{register_colortheme}
 \alias{colortheme_options}
-\title{List, Register, and Configure Color Themes}
+\alias{import_colorthemes}
+\title{List, Register, Import, and Configure Color Themes}
 \usage{
 colorthemes(name = NULL, source = NULL, type = NULL, env = NULL)
 
@@ -15,15 +16,18 @@ register_colortheme(
   name = "newtheme",
   source = "custom",
   type = NULL,
-  env = NULL
+  env = NULL,
+  overwrite = TRUE
 )
 
 colortheme_options(...)
+
+import_colorthemes(source = NULL, env = NULL, overwrite = TRUE, quiet = TRUE)
 }
 \arguments{
 \item{name}{for \code{colorthemes()}, a character vector of theme names to match (case-insensitive prefix matching). For \code{register_colortheme()}, a single string for the new theme name.}
 
-\item{source}{for \code{colorthemes()}, a character vector of sources to match (case-insensitive prefix matching). For \code{register_colortheme()}, a single string for the source name.}
+\item{source}{for \code{colorthemes()} and \code{import_colorthemes()}, a character vector of sources to match (case-insensitive prefix matching). For \code{register_colortheme()}, a single string for the source name.}
 
 \item{type}{a character string or vector specifying the theme type(s): \code{"sequential"}, \code{"diverging"}, or \code{"qualitative"}.}
 
@@ -35,18 +39,24 @@ colortheme_options(...)
 
 \item{options}{a list of option values controlling the color theme's behavior.}
 
+\item{overwrite}{for \code{register_colortheme()} and \code{import_colorthemes()}, logical. If \code{FALSE}, existing themes with the same \code{name} and \code{source} in \code{env} are not overwritten.}
+
 \item{...}{for \code{colortheme_options()}, options to be defined in \code{name = value} form, a single named list of options, or character strings specifying option names to retrieve.}
+
+\item{quiet}{logical. If \code{FALSE}, informs the user if an optional package is not installed or fails to import.}
 }
 \value{
 \itemize{
 \item \code{colorthemes()}: A data frame with columns \code{"name"}, \code{"source"}, and \code{"type"}.
-\item \code{register_colortheme()}: Invisibly returns the metadata of the previous theme that was overwritten (or \code{NULL} if none existed).
+\item \code{register_colortheme()}: Invisibly returns the metadata of the previous theme that was overwritten (or \code{NULL} if none existed; returns the existing metadata if \code{overwrite = FALSE} and the theme already exists).
+\item \code{import_colorthemes()}: Invisibly returns a character vector of source names that were imported.
 \item \code{colortheme_options()}: A named list of current option values (when called with no arguments or character strings), or invisibly a named list of previous values (when setting options).
 }
 }
 \description{
 \code{colorthemes()} returns a data frame listing available color themes in the registry.
-\code{register_colortheme()} registers a custom color theme into the registry.
+\code{register_colortheme()} registers a single custom color theme into the registry.
+\code{import_colorthemes()} imports pre-defined themes from \pkg{colortheme} and optional external packages.
 \code{colortheme_options()} sets or retrieves global package options.
 }
 \details{
@@ -54,6 +64,8 @@ colortheme_options(...)
 
 \code{register_colortheme()} takes a color vector, a color-generating function, or an existing \code{"colortheme"} object and registers it under a specified \code{name} and \code{source} (defaulting to \code{"custom/newtheme"}).
 To keep the registry lightweight, the \code{kernel} argument supports lazy loading: pass a character vector or list of length 2 where the first element is an R expression returning a kernel (e.g., \code{"rainbow"}) and the second is the namespace (e.g., \code{"grDevices"}).
+
+\code{import_colorthemes()} batch-imports themes from supported sources (\code{"colortheme"}, \code{"grDevices"}, \code{"viridisLite"}, \code{"RColorBrewer"}, \code{"khroma"}, \code{"scico"}, and \code{"MetBrewer"}) into \code{env}.
 
 \code{colortheme_options()} provides a scoped interface to R's global \code{\link[base]{options}()}, automatically prefixing option names with \code{colortheme.}. Supported options are \code{"sequential"}, \code{"diverging"}, \code{"qualitative"} (default theme names or objects), and \code{"registry"} (the active registry environment).
 }

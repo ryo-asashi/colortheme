@@ -5,6 +5,7 @@ test_that("colortheme() creates themes from color vectors, palettes, and ramps",
   expect_s3_class(ct_vec, "colortheme")
   expect_equal(ct_vec$type, "sequential")
   expect_equal(ct_vec$kernel.class, "color")
+  expect_length(ct_vec$kernel.args, 0L)
   expect_length(ct_vec$palette(5L), 5L)
   expect_equal(ct_vec$palette(0L), character(0L))
   expect_length(ct_vec$ramp(c(0, 0.5, 1)), 3L)
@@ -52,7 +53,16 @@ test_that("colortheme() retrieves built-in themes and parses URL-like query synt
   expect_equal(ct_syn$source, "grDevices")
   expect_equal(ct_syn$type, "qualitative")
   expect_equal(ct_syn$options$na.color, "#000000")
-  expect_equal(ct_syn$kernel.args$alpha, 0.5)
+  expect_equal(ct_syn$options$alpha, 0.5)
+  expect_true(all(grepl("^#[0-9A-Fa-f]{8}$", ct_syn$palette(3L))))
+
+  # Alpha option works uniformly on color vector kernels as well
+  ct_col_alpha <- colortheme("bluescale?alpha=0.5")
+  expect_equal(ct_col_alpha$options$alpha, 0.5)
+  expect_true(all(grepl("^#[0-9A-Fa-f]{8}$", ct_col_alpha$ramp(c(0, 1)))))
+
+  # Ignored extra argument on color kernel emits informative message
+  expect_message(colortheme("bluescale", unknown_arg = 1), "ignored")
 
   # Verify reversal via _r suffix
   ct_norm <- colortheme("bluescale")
@@ -119,6 +129,12 @@ test_that("colortheme modification, subset assignment, and formatting options wo
   # Qualitative theme defaults to stepped ramp
   expect_equal(ct$ramp(c(0.1, 0.9)), c("#000000", "#FFFFFF"))
 
+  # Casting qualitative theme to sequential preserves ramp.steps for stepped continuous scale
+  ct_seq_cast <- colortheme(ct, type = "sequential")
+  expect_equal(ct_seq_cast$type, "sequential")
+  expect_equal(ct_seq_cast$options$ramp.steps, 2L)
+  expect_equal(ct_seq_cast$ramp(c(0.1, 0.9)), c("#000000", "#FFFFFF"))
+
   # Formatter: fill.na and error
   ct_na <- colortheme(ct, options = list(palette.formatter = "fill.na", na.color = "gray"))
   expect_equal(ct_na$palette(3L), c("#000000", "#FFFFFF", "gray"))
@@ -167,7 +183,7 @@ test_that("print.colortheme and plot.colortheme execute cleanly", {
   expect_invisible(plot(ct_qual, n = 6L))
 })
 
-test_that("register_colortheme(), colorthemes(), and colortheme_options() work", {
+test_that("register_colortheme(), import_colorthemes(), colorthemes(), and colortheme_options() work", {
   old_opts <- options()
   on.exit(options(old_opts), add = TRUE)
 
@@ -179,13 +195,22 @@ test_that("register_colortheme(), colorthemes(), and colortheme_options() work",
   expect_equal(nrow(df_empty), 0L)
   expect_equal(names(df_empty), c("name", "source", "type"))
 
-  # Register custom theme from vector and from colortheme object
+  # Register custom theme from vector and respect overwrite = FALSE
   old <- register_colortheme(
     kernel = c("blue", "white", "red"),
     name = "bwr", source = "test_src", type = "diverging", env = tmp_env
   )
   expect_null(old)
 
+  kept <- register_colortheme(
+    kernel = c("green", "yellow"),
+    name = "bwr", source = "test_src", type = "sequential",
+    env = tmp_env, overwrite = FALSE
+  )
+  expect_equal(kept$type, "diverging")
+  expect_equal(colortheme("bwr", env = tmp_env)$type, "diverging")
+
+  # Overwrite with colortheme object when overwrite = TRUE
   ct_obj <- colortheme("bwr", env = tmp_env)
   old2 <- register_colortheme(ct_obj, name = "bwr", source = "test_src", env = tmp_env)
   expect_type(old2, "list")
@@ -208,6 +233,12 @@ test_that("register_colortheme(), colorthemes(), and colortheme_options() work",
   expect_error(register_colortheme(c("red", "blue"), name = "bad@q", env = tmp_env), "reserved")
   expect_error(register_colortheme(c("red", "blue"), name = "bad?a=1", env = tmp_env), "reserved")
 
+  # Selective batch import via import_colorthemes()
+  imp <- import_colorthemes(source = c("col", "gr"), env = tmp_env)
+  expect_equal(imp, c("colortheme", "grDevices"))
+  expect_true(all(colorthemes(env = tmp_env)$source %in% c("colortheme", "grDevices")))
+  expect_error(import_colorthemes(source = "unknown_pkg_xyz", env = tmp_env), "no valid 'source'")
+
   # Initialize full suite into temporary environment and clear
   init_colortheme(env = tmp_env, clear.env = TRUE)
   expect_gt(nrow(colorthemes(env = tmp_env)), 10L)
@@ -218,6 +249,23 @@ test_that("register_colortheme(), colorthemes(), and colortheme_options() work",
   colortheme_options(prev)
   expect_equal(colortheme_options("sequential")$sequential, prev$sequential)
   expect_warning(colortheme_options(unknown_key = 123), "typo|unrecognized")
+})
+
+test_that("optional external theme sources (scico, MetBrewer) import cleanly when installed", {
+  skip_if_not_installed("scico")
+  skip_if_not_installed("MetBrewer")
+
+  tmp_env <- new.env(parent = emptyenv())
+  imp <- import_colorthemes(source = c("scico", "MetBrewer"), env = tmp_env, quiet = FALSE)
+  expect_equal(imp, c("scico", "MetBrewer"))
+
+  ct_scico <- colortheme("scico/vik_r?alpha=0.8", env = tmp_env)
+  expect_equal(ct_scico$type, "diverging")
+  expect_length(ct_scico$ramp(c(0, 0.5, 1)), 3L)
+
+  ct_met <- colortheme("MetBrewer/Hokusai2", env = tmp_env)
+  expect_equal(ct_met$type, "sequential")
+  expect_length(ct_met$palette(4L), 4L)
 })
 
 test_that("map_to_colors() maps discrete and continuous values accurately", {
