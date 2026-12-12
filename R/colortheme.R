@@ -382,32 +382,32 @@ make_theme <- function(
       stop("'n' must be an integer", call. = FALSE)
     if ((n <- as.integer(n)) <= 0L)
       return(character(0L))
-    nks <- min(n, options$kernel.size)
-    if (kernel.class == "palette") {
-      ret <- do.call(kernel, c(list(n = nks), kernel.args))
+    if (kernel.class == "null") {
+      ret <- rep_len(NA_character_, length.out = n)
     } else if (kernel.class == "ramp") {
       ret <- do.call(kernel, c(list(x = seq.int(0, 1, length.out = n)), kernel.args))
-    } else if (kernel.class == "color") {
-      if (identical(options$palette.formatter, "interpolate")) {
-        mks <- min(256L, options$kernel.size)
-        ret <- colors_to_ramp(kernel[seq_len(mks)])(x = seq.int(0, 1, length.out = n))
-      } else {
-        ret <- kernel[seq_len(nks)]
-      }
+      if (isTRUE(options$palette.reverse)) ret <- rev(ret)
+    } else if (kernel.class == "color" && identical(options$palette.formatter, "interpolate")) {
+      mks <- min(256L, options$kernel.size)
+      ret <- colors_to_ramp(kernel[seq_len(mks)])(x = seq.int(0, 1, length.out = n))
+      if (isTRUE(options$palette.reverse)) ret <- rev(ret)
     } else {
-      ret <- rep_len(NA_character_, length.out = n)
-    }
-    if (isTRUE(options$palette.reverse))
-      ret <- rev(ret)
-    if (length(ret) < n) {
-      if (options$palette.formatter == "recycle") {
-        ret <- rep_len(ret, length.out = n)
-      } else if (options$palette.formatter == "interpolate") {
-        ret <- colors_to_ramp(ret)(x = seq.int(0, 1, length.out = n))
-      } else if (options$palette.formatter %in% c("fillna", "fill.na")) {
-        ret <- ret[seq_len(n)]
+      nks <- min(n, options$kernel.size)
+      ret <- if (kernel.class == "palette") {
+        do.call(kernel, c(list(n = nks), kernel.args))
       } else {
-        stop("'n' must be equal to or smaller than the 'kernel.size' option", call. = FALSE)
+        kernel[seq_len(nks)]
+      }
+      if (isTRUE(options$palette.reverse)) ret <- rev(ret)
+      if (length(ret) < n) {
+        ret <- switch(
+          options$palette.formatter,
+          recycle = rep_len(ret, length.out = n),
+          interpolate = colors_to_ramp(ret)(x = seq.int(0, 1, length.out = n)),
+          fillna = ret[seq_len(n)],
+          fill.na = ret[seq_len(n)],
+          stop("'n' must be equal to or smaller than the 'kernel.size' option", call. = FALSE)
+        )
       }
     }
     ret <- apply_alpha(ret, options$alpha)
@@ -420,11 +420,12 @@ make_theme <- function(
   env$ramp <- function(x) {
     if (!is.numeric(x))
       stop("'x' must be a numeric vector", call. = FALSE)
+    if (length(x) == 0L)
+      return(character(0L))
     eps <- .Machine$double.eps
     ng <- is.na(x) | x < (0 - eps) | (1 + eps) < x
-    ret <- character(length(x))
-    ret[ng] <- NA_character_
-    if (all(ng)) {
+    ret <- rep_len(NA_character_, length(x))
+    if (all(ng) || kernel.class == "null") {
       ret[is.na(ret)] <- options$na.color
       return(ret)
     }
@@ -448,16 +449,16 @@ make_theme <- function(
     if (!is.numeric(rsc) || length(rsc) != 2L)
       stop("'ramp.rescaler' option must be a numeric vector of length 2", call. = FALSE)
     x_ok <- x_ok * diff(rsc) + rsc[1L]
-    mks <- min(256L, options$kernel.size)
-    if (kernel.class == "palette") {
-      cols <- do.call(kernel, c(list(n = mks), kernel.args))
-      ret[!ng] <- colors_to_ramp(cols)(x_ok)
-    } else if (kernel.class == "ramp") {
+    if (kernel.class == "ramp") {
       ret[!ng] <- do.call(kernel, c(list(x = x_ok), kernel.args))
-    } else if (kernel.class == "color") {
-      ret[!ng] <- colors_to_ramp(kernel[seq_len(mks)])(x_ok)
     } else {
-      ret[!ng] <- NA_character_
+      mks <- min(256L, options$kernel.size)
+      cols <- if (kernel.class == "palette") {
+        do.call(kernel, c(list(n = mks), kernel.args))
+      } else {
+        kernel[seq_len(mks)]
+      }
+      ret[!ng] <- colors_to_ramp(cols)(x_ok)
     }
     ret <- apply_alpha(ret, options$alpha)
     ret[is.na(ret)] <- options$na.color

@@ -276,11 +276,11 @@ import_themes_MetBrewer <- function(
   )
   div_pals <- c(
     "Benedictus", "Cassatt1", "Cassatt2", "Demuth", "Hiroshige", "Ingres",
-    "Isfahan1", "Morgenstern", "OKeeffe1", "Paquin", "Pissaro", "Troy"
+    "Isfahan1", "Morgenstern", "OKeeffe1", "Paquin", "Pissaro", "Pissarro", "Troy"
   )
   recycle_pals <- c(
     "Austria", "Egypt", "Juarez", "Klimt", "Lakota",
-    "Navajo", "NewKingdom", "Redon", "Tara", "Tsimshian", "Wising"
+    "Navajo", "NewKingdom", "Redon", "Tara", "Tsimshian", "Wissing"
   )
   pals <- MetBrewer::MetPalettes
   for (x in names(pals)) {
@@ -304,12 +304,13 @@ import_themes_MetBrewer <- function(
         name = x, direction = 1L, override.order = FALSE
       ),
       options = list(
-        kernel.size = if (type == "qualitative") length(pals[[x]][[1L]]) else Inf,
+        kernel.size = length(pals[[x]][[1L]]),
         reverse.method = "kernel.args$direction <- - kernel.args$direction",
         ramp.rescaler = switch(
           x, NULL,
           Ingres = c(0.1, 1), Isfahan1 = c(0, 0.9), Cassatt1 = c(0, 0.9)
         ),
+        ramp.steps = length(pals[[x]][[1L]]),
         palette.formatter = palette.formatter
       )
     )
