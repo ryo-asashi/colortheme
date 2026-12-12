@@ -170,7 +170,7 @@ colortheme_options()
 #> [1] "hcl"
 #> 
 #> $registry
-#> <environment: 0x5b5b3e9bd6e0>
+#> <environment: 0x5791a77accc8>
 #> 
 #> $sequential
 #> [1] "bluescale"
