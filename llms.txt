@@ -6,8 +6,9 @@ diverging color themes.
 
 It acts as a versatile bridge between base R graphics, custom color
 definitions, and popular palette collections (**grDevices**,
-**viridisLite**, **RColorBrewer**, **khroma**, etc.), while offering
-seamless scale integration for **ggplot2**.
+**viridisLite**, **RColorBrewer**, **khroma**, **scico**, and
+**MetBrewer**), while offering seamless scale integration for
+**ggplot2**.
 
 ## Cheatsheets
 
@@ -63,10 +64,12 @@ library(colortheme)
 colorthemes("ma")
 #>      name      source       type
 #> 1 managua      khroma  diverging
-#> 2 Magenta   grDevices sequential
-#> 3   magma viridisLite sequential
-#> 4    mako viridisLite sequential
-#> 5    Mako   grDevices sequential
+#> 2 managua       scico  diverging
+#> 3 Magenta   grDevices sequential
+#> 4   magma viridisLite sequential
+#> 5    mako viridisLite sequential
+#> 6    Mako   grDevices sequential
+#> 7   Manet   MetBrewer sequential
 
 # Find qualitative color themes from a specific source
 colorthemes(source = "RColorBrewer", type = "qualitative")
@@ -91,15 +94,27 @@ colors, change types, or inject options.
 
 # Retrieve a built-in sequential theme and generate colors
 ct <- colortheme("Viridis")
-ct$palette(5L)
-#> [1] "#4B0055" "#00588B" "#009B95" "#53CC67" "#FDE333"
+plot(ct, text = "Viridis")
+```
+
+![](reference/figures/README-colortheme-1.png)
+
+``` r
+
 ct$ramp(seq.int(0, 1, length.out = 5))
 #> [1] "#4B0055" "#00588B" "#009B95" "#53CC67" "#FDE333"
 
 # Use query syntax for on-the-fly modifications
-ct_custom <- colortheme("grDevices/Zissou 1_r@qual?alpha=0.75")
-ct_custom$palette(4L)
-#> [1] "#F5191CBF" "#E8A419BF" "#9FC095BF" "#3B99B1BF"
+ct_custom <- colortheme("grDevices/Zissou 1_r@qual?kernel.size=7")
+plot(ct_custom, text = "Zissou 1 (customized)")
+```
+
+![](reference/figures/README-colortheme-2.png)
+
+``` r
+
+ct_custom$palette(7L)
+#> [1] "#F5191C" "#E87700" "#E8A419" "#EACB2B" "#9FC095" "#56B29E" "#3B99B1"
 ```
 
 ### 2. Extracting Palette and Ramp Functions
@@ -253,7 +268,8 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 - **Registry & Discovery**:
   [`colorthemes()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md),
   [`register_colortheme()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md),
-  [`colortheme_options()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
+  [`colortheme_options()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md),
+  [`import_colorthemes()`](https://ryo-asashi.github.io/colortheme/reference/colorthemes.md)
 - **Base R Mapping**:
   [`map_to_colors()`](https://ryo-asashi.github.io/colortheme/reference/map_to_colors.md)
 - **ggplot2 Scales**:
